@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Version>0.5.1</Version>
+    <Product>S-DrawLink</Product>
+    <Company>Stefano C.</Company>
+    <Copyright>© Stefano C.</Copyright>
+    <SatelliteResourceLanguages>it;en</SatelliteResourceLanguages>
+    <NoWarn>$(NoWarn);CA1416;CS0618;WFAC010</NoWarn>
+  </PropertyGroup>
+</Project>

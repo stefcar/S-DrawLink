@@ -1,0 +1,8 @@
+bin/
+obj/
+dist/
+tools/
+build.log
+build-errors.log
+*.user
+.vs/

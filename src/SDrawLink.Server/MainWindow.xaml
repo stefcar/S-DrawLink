@@ -1,0 +1,438 @@
+<Window x:Class="SDrawLink.ServerApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="S-DrawLink" Width="1100" Height="720" MinWidth="900" MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource Page}"
+        FontFamily="{StaticResource UiFont}"
+        Icon="Assets/s-drawlink.ico"
+        UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="44" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+    </WindowChrome.WindowChrome>
+
+    <Grid x:Name="Root">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="44"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- ===== Barra del titolo ===== -->
+        <Grid Background="{StaticResource TitleBar}">
+            <StackPanel Orientation="Horizontal" Margin="16,0,0,0" VerticalAlignment="Center">
+                <Image Source="{StaticResource Logo}" Width="20" Height="20"/>
+                <TextBlock Text="S-DrawLink" Margin="10,0,0,0" FontSize="13" FontWeight="Medium" Foreground="{StaticResource Text}" VerticalAlignment="Center"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Style="{StaticResource CaptionButton}" Click="Minimize_Click" ToolTip="Riduci a icona" AutomationProperties.Name="Riduci a icona">
+                    <Path Data="M0,0 H10" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1"/>
+                </Button>
+                <Button Style="{StaticResource CaptionButton}" Click="Maximize_Click" ToolTip="Ingrandisci" AutomationProperties.Name="Ingrandisci">
+                    <Rectangle Width="10" Height="10" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1"/>
+                </Button>
+                <Button Style="{StaticResource CloseButton}" Click="Close_Click" ToolTip="Chiudi" AutomationProperties.Name="Chiudi">
+                    <Path Data="M0,0 L10,10 M10,0 L0,10" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1"/>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- ===== Menu laterale ===== -->
+            <Grid Margin="12">
+            <StackPanel>
+                <RadioButton x:Name="NavConnection" Style="{StaticResource NavItem}" Content="Connessione" GroupName="nav" IsChecked="True" Checked="Nav_Checked"/>
+                <RadioButton x:Name="NavScreen" Style="{StaticResource NavItem}" Content="Schermo" GroupName="nav" Checked="Nav_Checked"/>
+                <RadioButton x:Name="NavPen" Style="{StaticResource NavItem}" Content="Penna e touch" GroupName="nav" Checked="Nav_Checked"/>
+                <RadioButton x:Name="NavShortcuts" Style="{StaticResource NavItem}" Content="Scorciatoie" GroupName="nav" Checked="Nav_Checked"/>
+                <RadioButton x:Name="NavInfo" Style="{StaticResource NavItem}" Content="Informazioni" GroupName="nav" Checked="Nav_Checked"/>
+            </StackPanel>
+            <Button Style="{StaticResource SecondaryButton}" VerticalAlignment="Bottom" HorizontalAlignment="Stretch" Click="Guide_Click" ToolTip="F1">
+                <StackPanel Orientation="Horizontal">
+                    <Path Data="M12,2 A10,10 0 1 1 11.99,2 Z M9.1,9 A3,3 0 0 1 14.9,10 C14.9,12 12,12.5 12,14.5 M12,17.5 V17.6" Stroke="{StaticResource Accent}" StrokeThickness="1.8"
+                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="16" Height="16" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="Guida" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+            </Grid>
+
+            <Grid Grid.Column="1" Margin="8,20,28,24">
+
+                <!-- ================= CONNESSIONE ================= -->
+                <Grid x:Name="PageConnection">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Connessione" Style="{StaticResource H1}" Margin="0,0,0,16"/>
+
+                    <!-- Stato -->
+                    <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,0,0,16">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Width="52" Height="52" CornerRadius="14" Background="{StaticResource AccentSoft}" Margin="0,0,20,0">
+                                <Path Data="M3,4 H21 A2,2 0 0 1 23,6 V15 A2,2 0 0 1 21,17 H3 A2,2 0 0 1 1,15 V6 A2,2 0 0 1 3,4 Z M8,21 H16 M12,17 V21"
+                                      Stroke="{StaticResource Accent}" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                      Width="28" Height="28" Stretch="Uniform"/>
+                            </Border>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse x:Name="StatusDot" Width="8" Height="8" Fill="{StaticResource Warning}" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="StatusText" Text="In attesa del Surface" Margin="8,0,0,0" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource WarningText}"/>
+                                </StackPanel>
+                                <TextBlock x:Name="StatusTitle" Text="Apri S-DrawLink sul Surface" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource Text}" Margin="0,4,0,0"/>
+                                <TextBlock x:Name="StatusDetail" Text="Il PC è visibile in rete e via cavo." Style="{StaticResource Body}" FontSize="13" Margin="0,2,0,0"/>
+                            </StackPanel>
+                            <Button x:Name="DisconnectButton" Grid.Column="2" Style="{StaticResource SecondaryButton}" Content="Disconnetti" Click="Disconnect_Click" VerticalAlignment="Center" Visibility="Collapsed"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Avvisi: abbinamento ed errori -->
+                    <StackPanel Grid.Row="2">
+                        <Border x:Name="PairingCard" Style="{StaticResource Card}" Background="{StaticResource AccentSofter}" BorderBrush="{StaticResource AccentLight}" Margin="0,0,0,16" Visibility="Collapsed">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Codice di abbinamento" Style="{StaticResource H2}"/>
+                                    <TextBlock x:Name="PairingHint" Text="Inseriscilo sul Surface per confermare che il dispositivo è tuo." Style="{StaticResource Body}" Margin="0,4,0,0"/>
+                                </StackPanel>
+                                <TextBlock x:Name="PairingCodeText" Grid.Column="1" Text="000 000" FontFamily="{StaticResource DisplayFont}" FontSize="40" FontWeight="SemiBold" Foreground="{StaticResource AccentPressed}" VerticalAlignment="Center" Margin="24,0,0,0"/>
+                            </Grid>
+                        </Border>
+                        <Border x:Name="ErrorCard" Style="{StaticResource Card}" Background="{StaticResource DangerSoft}" BorderBrush="#FCA5A5" Margin="0,0,0,16" Visibility="Collapsed">
+                            <TextBlock x:Name="ErrorText" Style="{StaticResource Body}" Foreground="{StaticResource DangerText}"/>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Statistiche -->
+                    <UniformGrid Grid.Row="3" Columns="4" Margin="-6,0,-6,16">
+                        <Border Style="{StaticResource Card}" Padding="16,14" Margin="6,0">
+                            <StackPanel>
+                                <TextBlock Text="Latenza penna" Style="{StaticResource Caption}"/>
+                                <TextBlock Margin="0,4,0,0"><Run x:Name="StatPen" Text="–" FontFamily="{StaticResource DisplayFont}" FontSize="26" FontWeight="SemiBold" Foreground="{StaticResource Text}"/><Run Text=" ms" FontSize="14" Foreground="{StaticResource TextSecondary}"/></TextBlock>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}" Padding="16,14" Margin="6,0">
+                            <StackPanel>
+                                <TextBlock Text="Latenza video" Style="{StaticResource Caption}"/>
+                                <TextBlock Margin="0,4,0,0"><Run x:Name="StatVideo" Text="–" FontFamily="{StaticResource DisplayFont}" FontSize="26" FontWeight="SemiBold" Foreground="{StaticResource Text}"/><Run Text=" ms" FontSize="14" Foreground="{StaticResource TextSecondary}"/></TextBlock>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}" Padding="16,14" Margin="6,0">
+                            <StackPanel>
+                                <TextBlock Text="Fotogrammi" Style="{StaticResource Caption}"/>
+                                <TextBlock Margin="0,4,0,0"><Run x:Name="StatFps" Text="–" FontFamily="{StaticResource DisplayFont}" FontSize="26" FontWeight="SemiBold" Foreground="{StaticResource Text}"/><Run Text=" fps" FontSize="14" Foreground="{StaticResource TextSecondary}"/></TextBlock>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}" Padding="16,14" Margin="6,0">
+                            <StackPanel>
+                                <TextBlock Text="Codifica" Style="{StaticResource Caption}"/>
+                                <TextBlock Margin="0,4,0,0" TextTrimming="CharacterEllipsis"><Run x:Name="StatCodec" Text="–" FontFamily="{StaticResource DisplayFont}" FontSize="26" FontWeight="SemiBold" Foreground="{StaticResource Text}"/><Run x:Name="StatCodecDetail" Text="" FontSize="14" Foreground="{StaticResource TextSecondary}"/></TextBlock>
+                            </StackPanel>
+                        </Border>
+                    </UniformGrid>
+
+                    <!-- Monitor + penna -->
+                    <Border Grid.Row="4" Style="{StaticResource Card}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="28"/>
+                                <ColumnDefinition Width="260"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <DockPanel Margin="0,0,0,12">
+                                    <TextBlock Text="Clicca per cambiare" Style="{StaticResource Caption}" DockPanel.Dock="Right" VerticalAlignment="Bottom"/>
+                                    <TextBlock Text="Monitor condiviso" Style="{StaticResource H2}"/>
+                                </DockPanel>
+                                <Border Grid.Row="1" Background="{StaticResource SurfaceAlt}" CornerRadius="10" MinHeight="130">
+                                    <Canvas x:Name="MonitorCanvas" ClipToBounds="True" SizeChanged="MonitorCanvas_SizeChanged"/>
+                                </Border>
+                                <DockPanel x:Name="VirtualRow" Grid.Row="2" Margin="0,12,0,0">
+                                    <Button x:Name="VirtualButton" DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}" Content="Usa il Surface come secondo monitor" Click="Virtual_Click" Margin="12,0,0,0"/>
+                                    <TextBlock x:Name="VirtualStatusText" Style="{StaticResource Caption}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                                </DockPanel>
+                            </Grid>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Penna" Style="{StaticResource H2}" Margin="0,0,0,8"/>
+                                <CheckBox x:Name="QuickPressure" Style="{StaticResource Toggle}" Content="Sensibilità alla pressione" Click="QuickPen_Click"/>
+                                <CheckBox x:Name="QuickTilt" Style="{StaticResource Toggle}" Content="Inclinazione e rotazione" Click="QuickPen_Click"/>
+                                <CheckBox x:Name="QuickHover" Style="{StaticResource Toggle}" Content="Cursore in hover" Click="QuickPen_Click"/>
+                                <CheckBox x:Name="QuickPalm" Style="{StaticResource Toggle}" Content="Ignora il palmo" Click="QuickPen_Click"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <!-- ================= SCHERMO ================= -->
+                <ScrollViewer x:Name="PageScreen" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+                    <StackPanel MaxWidth="760" HorizontalAlignment="Left">
+                        <TextBlock Text="Schermo" Style="{StaticResource H1}" Margin="0,0,0,6"/>
+                        <TextBlock Text="Le modifiche si applicano subito, anche durante la sessione." Style="{StaticResource Body}" Margin="0,0,0,16"/>
+
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                            <StackPanel>
+                                <TextBlock Text="Codificatore video" Style="{StaticResource H2}"/>
+                                <TextBlock Text="Automatico sceglie il primo disponibile: NVIDIA, Intel, AMD, Windows, poi software." Style="{StaticResource Body}" Margin="0,4,0,12"/>
+                                <WrapPanel x:Name="EncoderChoices">
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="enc" Tag="auto" Content="Automatico" Click="Video_Click"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="enc" Tag="h264_nvenc" Content="NVIDIA" Click="Video_Click"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="enc" Tag="h264_qsv" Content="Intel" Click="Video_Click"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="enc" Tag="h264_amf" Content="AMD" Click="Video_Click"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="enc" Tag="h264_mf" Content="Windows" Click="Video_Click"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="enc" Tag="libx264" Content="Software" Click="Video_Click"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                            <StackPanel>
+                                <TextBlock Text="Colore" Style="{StaticResource H2}"/>
+                                <TextBlock Text="4:4:4 mantiene il colore a piena risoluzione: testi e linee sottili restano nitidi. Si usa quando la scheda video lo supporta (NVIDIA)." Style="{StaticResource Body}" Margin="0,4,0,12"/>
+                                <WrapPanel x:Name="ChromaChoices">
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="chroma" Tag="auto" Content="Automatico (4:4:4 se possibile)" Click="Video_Click"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="chroma" Tag="420" Content="4:2:0 (più leggero)" Click="Video_Click"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                            <StackPanel>
+                                <TextBlock Text="Priorità" Style="{StaticResource H2}"/>
+                                <TextBlock Text="Latenza minima: il Surface decodifica con la sua scheda video (4:2:0, HEVC se possibile). Nitidezza: colore 4:4:4, decodifica col processore. Automatica parte dalla nitidezza e passa alla latenza se il Surface non regge." Style="{StaticResource Body}" Margin="0,4,0,12"/>
+                                <WrapPanel x:Name="PriorityChoices">
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="prio" Tag="auto" Content="Automatica" Click="Video_Click"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="prio" Tag="latency" Content="Latenza minima" Click="Video_Click"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="prio" Tag="quality" Content="Massima nitidezza" Click="Video_Click"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                            <StackPanel>
+                                <TextBlock Text="Fotogrammi al secondo" Style="{StaticResource H2}"/>
+                                <TextBlock Text="Più fotogrammi rendono il movimento più fluido sul Surface, ma pesano di più sulla rete." Style="{StaticResource Body}" Margin="0,4,0,12"/>
+                                <WrapPanel x:Name="FpsChoices">
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="fps" Tag="30" Content="30" Click="Video_Click"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="fps" Tag="60" Content="60" Click="Video_Click"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="fps" Tag="120" Content="120" Click="Video_Click"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                            <StackPanel>
+                                <TextBlock Text="Risoluzione del video" Style="{StaticResource H2}"/>
+                                <TextBlock Text="Automatica adatta l'immagine allo schermo del Surface collegato. Riguarda solo il video: la precisione della penna resta quella piena del monitor." Style="{StaticResource Body}" Margin="0,4,0,12"/>
+                                <WrapPanel x:Name="ResChoices">
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="res" Tag="-1" Content="Automatica" Click="Video_Click"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="res" Tag="1920" Content="1920 px" Click="Video_Click"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="res" Tag="2560" Content="2560 px" Click="Video_Click"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="res" Tag="0" Content="Nativa" Click="Video_Click"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="Banda massima" Style="{StaticResource H2}"/>
+                                <TextBlock Text="Automatica parte da 150 Mbit/s via cavo e 40 in Wi-Fi, poi si adatta da sola se la rete rallenta. L'immagine usa solo la banda che le serve." Style="{StaticResource Body}" Margin="0,4,0,12"/>
+                                <WrapPanel x:Name="BitrateChoices">
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="bitrate" Tag="0" Content="Automatica" Click="Video_Click"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="bitrate" Tag="20" Content="20 Mbit/s" Click="Video_Click"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="bitrate" Tag="50" Content="50 Mbit/s" Click="Video_Click"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="bitrate" Tag="100" Content="100 Mbit/s" Click="Video_Click"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="bitrate" Tag="200" Content="200 Mbit/s" Click="Video_Click"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- ================= PENNA E TOUCH ================= -->
+                <ScrollViewer x:Name="PagePen" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+                    <StackPanel MaxWidth="760" HorizontalAlignment="Left">
+                        <TextBlock Text="Penna e touch" Style="{StaticResource H1}" Margin="0,0,0,16"/>
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                            <StackPanel>
+                                <CheckBox x:Name="PenPressure" Style="{StaticResource Toggle}" Click="PenPage_Click">
+                                    <StackPanel>
+                                        <TextBlock Text="Sensibilità alla pressione" FontSize="14" Foreground="{StaticResource Text}"/>
+                                        <TextBlock Text="Il tratto cambia spessore o opacità in base a quanto premi." Style="{StaticResource Caption}" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </CheckBox>
+                                <CheckBox x:Name="PenTilt" Style="{StaticResource Toggle}" Click="PenPage_Click">
+                                    <StackPanel>
+                                        <TextBlock Text="Inclinazione e rotazione" FontSize="14" Foreground="{StaticResource Text}"/>
+                                        <TextBlock Text="Per i pennelli che reagiscono all'angolo della penna (Slim Pen 2 e simili)." Style="{StaticResource Caption}" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </CheckBox>
+                                <CheckBox x:Name="PenHover" Style="{StaticResource Toggle}" Click="PenPage_Click">
+                                    <StackPanel>
+                                        <TextBlock Text="Cursore in hover" FontSize="14" Foreground="{StaticResource Text}"/>
+                                        <TextBlock Text="Il cursore del PC segue la penna anche quando non tocca lo schermo." Style="{StaticResource Caption}" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </CheckBox>
+                                <CheckBox x:Name="PenPalm" Style="{StaticResource Toggle}" Click="PenPage_Click">
+                                    <StackPanel>
+                                        <TextBlock Text="Ignora il palmo" FontSize="14" Foreground="{StaticResource Text}"/>
+                                        <TextBlock Text="In modalità touch, le dita vengono ignorate mentre la penna è vicina allo schermo." Style="{StaticResource Caption}" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </CheckBox>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <DockPanel>
+                                    <TextBlock x:Name="CurveValue" Text="Normale" DockPanel.Dock="Right" FontWeight="SemiBold" Foreground="{StaticResource Accent}" FontSize="14"/>
+                                    <TextBlock Text="Curva di pressione" Style="{StaticResource H2}"/>
+                                </DockPanel>
+                                <TextBlock Text="Morbida: basta poca forza per un tratto pieno. Dura: serve premere di più." Style="{StaticResource Body}" Margin="0,4,0,8"/>
+                                <Slider x:Name="CurveSlider" Style="{StaticResource ModernSlider}" Minimum="0.4" Maximum="2.5" TickFrequency="0.1" IsSnapToTickEnabled="True" ValueChanged="Curve_Changed" PreviewMouseUp="Curve_Commit" LostMouseCapture="Curve_Commit"/>
+                                <DockPanel Margin="0,2,0,0">
+                                    <TextBlock Text="Dura" DockPanel.Dock="Right" Style="{StaticResource Caption}"/>
+                                    <TextBlock Text="Morbida" Style="{StaticResource Caption}"/>
+                                </DockPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- ================= SCORCIATOIE ================= -->
+                <ScrollViewer x:Name="PageShortcuts" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+                    <StackPanel MaxWidth="760" HorizontalAlignment="Left">
+                        <TextBlock Text="Scorciatoie" Style="{StaticResource H1}" Margin="0,0,0,6"/>
+                        <TextBlock Text="La barra laterale del Surface ti dà sotto mano i comandi più usati mentre disegni." Style="{StaticResource Body}" Margin="0,0,0,16"/>
+                        <Border Style="{StaticResource Card}" Padding="8">
+                            <ItemsControl x:Name="ShortcutList">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="12,10">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="150"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Border Background="{StaticResource AccentSofter}" CornerRadius="6" Padding="10,4" HorizontalAlignment="Left" VerticalAlignment="Top">
+                                                <TextBlock Text="{Binding Item1}" FontWeight="SemiBold" Foreground="{StaticResource AccentPressed}" FontSize="13"/>
+                                            </Border>
+                                            <TextBlock Grid.Column="1" Text="{Binding Item2}" Style="{StaticResource Body}" VerticalAlignment="Center"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- ================= INFORMAZIONI ================= -->
+                <ScrollViewer x:Name="PageInfo" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+                    <StackPanel MaxWidth="760" HorizontalAlignment="Left">
+                        <TextBlock Text="Informazioni" Style="{StaticResource H1}" Margin="0,0,0,16"/>
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Image Source="{StaticResource Logo}" Width="64" Height="64" Margin="0,0,20,0"/>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock Text="S-DrawLink" Style="{StaticResource H1}"/>
+                                    <TextBlock x:Name="VersionText" Style="{StaticResource Body}"/>
+                                    <TextBlock Text="© Stefano C." Style="{StaticResource Caption}" Margin="0,2,0,0"/>
+                                    <TextBlock Text="Software libero con licenza GNU GPL 3." Style="{StaticResource Caption}" Margin="0,2,0,0"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                                    <Button Style="{StaticResource SecondaryButton}" Content="Apri la guida" Click="Guide_Click"/>
+                                    <Button Style="{StaticResource SecondaryButton}" Content="Codice sorgente" Click="Source_Click" ToolTip="github.com/stefcar/S-DrawLink" Margin="0,8,0,0"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                            <StackPanel>
+                                <TextBlock Text="Lingua" Style="{StaticResource H2}"/>
+                                <TextBlock Text="Lingua dei testi del programma su questo PC. Il Surface ha la sua impostazione." Style="{StaticResource Body}" Margin="0,4,0,12"/>
+                                <WrapPanel x:Name="LanguageChoices">
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="lang" Tag="auto" Content="Automatica" Click="Language_Click"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="lang" Tag="it" Content="Italiano" Click="Language_Click"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="lang" Tag="en" Content="English" Click="Language_Click"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                            <StackPanel>
+                                <TextBlock Text="Avvio" Style="{StaticResource H2}" Margin="0,0,0,4"/>
+                                <CheckBox x:Name="StartWithWindows" Style="{StaticResource Toggle}" Click="Startup_Click">
+                                    <StackPanel>
+                                        <TextBlock Text="Avvia S-DrawLink all'accesso a Windows" FontSize="14" Foreground="{StaticResource Text}"/>
+                                        <TextBlock Text="Parte in background, senza finestra: il Surface trova subito il PC." Style="{StaticResource Caption}" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </CheckBox>
+                                <CheckBox x:Name="CloseToTray" Style="{StaticResource Toggle}" Click="Startup_Click">
+                                    <StackPanel>
+                                        <TextBlock Text="Chiudendo la finestra resta attivo" FontSize="14" Foreground="{StaticResource Text}"/>
+                                        <TextBlock Text="S-DrawLink continua nell'area di notifica, accanto all'orologio. Per uscire: tasto destro sull'icona › Esci." Style="{StaticResource Caption}" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </CheckBox>
+                                <CheckBox x:Name="ClipboardToggle" Style="{StaticResource Toggle}" Click="Startup_Click">
+                                    <StackPanel>
+                                        <TextBlock Text="Appunti condivisi" FontSize="14" Foreground="{StaticResource Text}"/>
+                                        <TextBlock Text="Copi sul PC e incolli sul Surface, e viceversa (testo e immagini)." Style="{StaticResource Caption}" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </CheckBox>
+                            </StackPanel>
+                        </Border>
+                        <Border x:Name="VirtualCard" Style="{StaticResource Card}" Margin="0,0,0,16">
+                            <StackPanel>
+                                <TextBlock Text="Surface come secondo monitor" Style="{StaticResource H2}" Margin="0,0,0,4"/>
+                                <TextBlock Text="Usa il Virtual Display Driver (open source, firmato) per aggiungere a Windows un monitor con la risoluzione del Surface. La prima accensione chiede una sola conferma di amministratore." Style="{StaticResource Body}" Margin="0,0,0,8"/>
+                                <TextBlock x:Name="DriverStatusText" Style="{StaticResource Body}" FontWeight="SemiBold" Margin="0,0,0,12"/>
+                                <CheckBox x:Name="VirtualAutoOff" Style="{StaticResource Toggle}" Click="Startup_Click" Content="Spegni il monitor virtuale quando il Surface si scollega"/>
+                                <WrapPanel Margin="0,8,0,0">
+                                    <Button x:Name="InstallDriverButton" Style="{StaticResource PrimaryButton}" Content="Installa il driver" Click="InstallDriver_Click" Margin="0,0,8,8"/>
+                                    <Button Style="{StaticResource SecondaryButton}" Content="Verifica di nuovo" Click="CheckDriver_Click" Margin="0,0,8,8"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                            <StackPanel>
+                                <TextBlock Text="Questo PC" Style="{StaticResource H2}" Margin="0,0,0,8"/>
+                                <TextBlock x:Name="NetworkText" Style="{StaticResource Body}" FontFamily="Consolas, Segoe UI" FontSize="13"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="Strumenti" Style="{StaticResource H2}" Margin="0,0,0,4"/>
+                                <TextBlock x:Name="FirewallHint" Text="Se il Surface non trova il PC, consenti S-DrawLink nel firewall (serve la conferma di amministratore)." Style="{StaticResource Body}" Margin="0,0,0,12"/>
+                                <WrapPanel>
+                                    <Button x:Name="FirewallButton" Style="{StaticResource PrimaryButton}" Content="Consenti nel firewall" Click="Firewall_Click" Margin="0,0,8,8"/>
+                                    <Button Style="{StaticResource SecondaryButton}" Content="Apri cartella dei log" Click="Logs_Click" Margin="0,0,8,8"/>
+                                    <Button Style="{StaticResource SecondaryButton}" Content="Dimentica i dispositivi abbinati" Click="Forget_Click" Margin="0,0,8,8"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

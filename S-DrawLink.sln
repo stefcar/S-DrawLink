@@ -1,0 +1,31 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SDrawLink.Core", "src\SDrawLink.Core\SDrawLink.Core.csproj", "{FED9122D-21D4-4734-9AE9-C4A19375F1B7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SDrawLink.Server", "src\SDrawLink.Server\SDrawLink.Server.csproj", "{AFCECD68-0296-4818-BDD1-63B3403C5DEC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SDrawLink.Client", "src\SDrawLink.Client\SDrawLink.Client.csproj", "{C7F8A4EB-309E-4E21-BF4E-A253299F65BE}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{FED9122D-21D4-4734-9AE9-C4A19375F1B7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FED9122D-21D4-4734-9AE9-C4A19375F1B7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FED9122D-21D4-4734-9AE9-C4A19375F1B7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FED9122D-21D4-4734-9AE9-C4A19375F1B7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AFCECD68-0296-4818-BDD1-63B3403C5DEC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AFCECD68-0296-4818-BDD1-63B3403C5DEC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AFCECD68-0296-4818-BDD1-63B3403C5DEC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AFCECD68-0296-4818-BDD1-63B3403C5DEC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C7F8A4EB-309E-4E21-BF4E-A253299F65BE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C7F8A4EB-309E-4E21-BF4E-A253299F65BE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C7F8A4EB-309E-4E21-BF4E-A253299F65BE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C7F8A4EB-309E-4E21-BF4E-A253299F65BE}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

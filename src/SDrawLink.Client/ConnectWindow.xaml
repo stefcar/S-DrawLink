@@ -1,0 +1,181 @@
+<Window x:Class="SDrawLink.ClientApp.ConnectWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="S-DrawLink" Width="1000" Height="760" MinWidth="640" MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource Page}"
+        FontFamily="{StaticResource UiFont}"
+        Icon="Assets/s-drawlink.ico"
+        UseLayoutRounding="True">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="44" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+    </WindowChrome.WindowChrome>
+
+    <Window.Resources>
+        <!-- Scheda di un PC trovato -->
+        <Style x:Key="ServerItem" TargetType="ListBoxItem">
+            <Setter Property="Margin" Value="0,0,0,4"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="bg" Background="{StaticResource Surface}" BorderBrush="Transparent" BorderThickness="2" CornerRadius="10" Padding="16">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bg" Property="Background" Value="{StaticResource SurfaceAlt}"/></Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="bg" Property="Background" Value="{StaticResource AccentSofter}"/>
+                                <Setter TargetName="bg" Property="BorderBrush" Value="{StaticResource Accent}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <DataTemplate x:Key="ServerTemplate">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Border x:Name="iconBg" Width="48" Height="48" CornerRadius="12" Background="#F3F4F6" Margin="0,0,16,0">
+                    <Path x:Name="icon" Width="24" Height="24" Stroke="#4B5563" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                          Data="M2,9 A15,15 0 0 1 22,9 M5,12.5 A10,10 0 0 1 19,12.5 M8.5,16 A5,5 0 0 1 15.5,16 M12,19.5 H12.01"/>
+                </Border>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Title}" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource Text}"/>
+                    <TextBlock Text="{Binding Subtitle}" FontSize="14" Foreground="{StaticResource TextSecondary}" Margin="0,2,0,0"/>
+                </StackPanel>
+                <Border x:Name="badge" Grid.Column="2" Style="{StaticResource Pill}" Background="{StaticResource SuccessSoft}" VerticalAlignment="Center" Visibility="Collapsed">
+                    <TextBlock x:Name="badgeText" Text="Consigliato" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource SuccessText}"/>
+                </Border>
+            </Grid>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding IsCable}" Value="True">
+                    <Setter TargetName="icon" Property="Data" Value="M9,2 V6 M15,2 V6 M7,6 H17 V11 A5,5 0 0 1 7,11 Z M12,16 V22"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Recommended}" Value="True">
+                    <Setter TargetName="badge" Property="Visibility" Value="Visible"/>
+                    <Setter TargetName="iconBg" Property="Background" Value="{StaticResource AccentSoft}"/>
+                    <Setter TargetName="icon" Property="Stroke" Value="{StaticResource Accent}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Busy}" Value="True">
+                    <Setter TargetName="badge" Property="Visibility" Value="Visible"/>
+                    <Setter TargetName="badge" Property="Background" Value="{StaticResource WarningSoft}"/>
+                    <Setter TargetName="badgeText" Property="Text" Value="Occupato"/>
+                    <Setter TargetName="badgeText" Property="Foreground" Value="{StaticResource WarningText}"/>
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid x:Name="Root">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="44"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Barra del titolo -->
+        <Grid>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Style="{StaticResource CaptionButton}" Click="Minimize_Click" ToolTip="Riduci a icona" AutomationProperties.Name="Riduci a icona">
+                    <Path Data="M0,0 H10" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1"/>
+                </Button>
+                <Button Style="{StaticResource CaptionButton}" Click="Maximize_Click" ToolTip="Ingrandisci" AutomationProperties.Name="Ingrandisci">
+                    <Rectangle Width="10" Height="10" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1"/>
+                </Button>
+                <Button Style="{StaticResource CloseButton}" Click="Close_Click" ToolTip="Chiudi" AutomationProperties.Name="Chiudi">
+                    <Path Data="M0,0 L10,10 M10,0 L0,10" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1"/>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Width="560" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,8,0,32">
+                <Image Source="{StaticResource Logo}" Width="96" Height="96"/>
+                <TextBlock Text="S-DrawLink" HorizontalAlignment="Center" FontFamily="{StaticResource DisplayFont}" FontSize="40" FontWeight="Bold" Foreground="{StaticResource Text}" Margin="0,16,0,0"/>
+                <TextBlock x:Name="Subtitle" Text="Scegli il PC da controllare con la penna." HorizontalAlignment="Center" FontSize="17" Foreground="{StaticResource TextSecondary}" Margin="0,8,0,28" TextAlignment="Center" TextWrapping="Wrap"/>
+
+                <!-- Messaggio di errore o disconnessione -->
+                <Border x:Name="MessageCard" Style="{StaticResource Card}" Background="{StaticResource WarningSoft}" BorderBrush="#FCD34D" Padding="16,12" Margin="0,0,0,16" Visibility="Collapsed">
+                    <TextBlock x:Name="MessageText" Style="{StaticResource Body}" Foreground="{StaticResource WarningText}"/>
+                </Border>
+
+                <!-- Elenco dei PC -->
+                <Border Style="{StaticResource Card}" Padding="8" CornerRadius="16">
+                    <Grid MinHeight="96">
+                        <ListBox x:Name="ServerList" ItemContainerStyle="{StaticResource ServerItem}" ItemTemplate="{StaticResource ServerTemplate}"
+                                 BorderThickness="0" Background="Transparent" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                 SelectionChanged="ServerList_SelectionChanged" MouseDoubleClick="ServerList_DoubleClick"/>
+                        <StackPanel x:Name="EmptyState" VerticalAlignment="Center" Margin="16">
+                            <TextBlock x:Name="EmptyTitle" Text="Ricerca dei PC in corso…" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource Text}" HorizontalAlignment="Center"/>
+                            <TextBlock x:Name="EmptyHint" Text="" Style="{StaticResource Body}" TextAlignment="Center" Margin="0,6,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Button x:Name="ConnectButton" Style="{StaticResource PrimaryButton}" Content="Connetti" Height="52" FontSize="16" Margin="0,24,0,0" Click="Connect_Click" IsEnabled="False"/>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
+                    <Button Style="{StaticResource LinkButton}" Content="Cerca di nuovo" Click="Search_Click"/>
+                    <TextBlock Text="·" VerticalAlignment="Center" Foreground="{StaticResource TextMuted}" Margin="4,0"/>
+                    <Button Style="{StaticResource LinkButton}" Content="Inserisci un indirizzo a mano" Click="ManualToggle_Click"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,0">
+                    <Button Style="{StaticResource LinkButton}" Content="Guida" Click="Guide_Click" ToolTip="F1"/>
+                    <TextBlock Text="·" VerticalAlignment="Center" Foreground="{StaticResource TextMuted}" Margin="4,0"/>
+                    <Button x:Name="LanguageButton" Style="{StaticResource LinkButton}" Click="Language_Click"/>
+                </StackPanel>
+
+                <!-- Indirizzo manuale -->
+                <Border x:Name="ManualPanel" Style="{StaticResource Card}" Margin="0,8,0,0" Visibility="Collapsed">
+                    <StackPanel>
+                        <TextBlock Text="Indirizzo IP del PC" Style="{StaticResource H2}"/>
+                        <TextBlock Text="Lo trovi su S-DrawLink del PC, nella pagina Informazioni." Style="{StaticResource Caption}" Margin="0,2,0,10"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="ManualAddress" Style="{StaticResource Field}" KeyDown="ManualAddress_KeyDown"/>
+                            <Button Grid.Column="1" Style="{StaticResource PrimaryButton}" Content="Connetti" Margin="8,0,0,0" Height="44" Click="ManualConnect_Click"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,24,0,0">
+                    <Path Width="16" Height="16" Stroke="{StaticResource TextSecondary}" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                          Stretch="Uniform" Data="M5,11 H19 V21 H5 Z M8,11 V7 A4,4 0 0 1 16,7 V11" VerticalAlignment="Center"/>
+                    <TextBlock Text="Alla prima connessione il PC mostra un codice a 6 cifre da confermare qui." FontSize="13" Foreground="{StaticResource TextSecondary}" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                </StackPanel>
+                <TextBlock Text="© Stefano C." FontSize="12" Foreground="{StaticResource TextMuted}" HorizontalAlignment="Center" Margin="0,16,0,0"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- ===== Abbinamento ===== -->
+        <Grid x:Name="PairingOverlay" Grid.RowSpan="2" Background="#73111827" Visibility="Collapsed">
+            <Border Style="{StaticResource Card}" Width="460" Padding="32" CornerRadius="16" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <StackPanel>
+                    <TextBlock Text="Conferma l'abbinamento" Style="{StaticResource H1}" FontSize="22"/>
+                    <TextBlock x:Name="PairingText" Text="Inserisci il codice a 6 cifre che compare ora su S-DrawLink del PC." Style="{StaticResource Body}" Margin="0,8,0,20"/>
+                    <TextBox x:Name="PairingCode" Style="{StaticResource Field}" FontSize="32" FontFamily="{StaticResource DisplayFont}" FontWeight="SemiBold"
+                             MaxLength="7" HorizontalContentAlignment="Center" Height="64" InputScope="Number" KeyDown="PairingCode_KeyDown"/>
+                    <TextBlock x:Name="PairingError" Text="" Foreground="{StaticResource Danger}" FontSize="13" Margin="0,8,0,0" Visibility="Collapsed"/>
+                    <Grid Margin="0,24,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Button Style="{StaticResource SecondaryButton}" Content="Annulla" Height="48" Click="PairingCancel_Click"/>
+                        <Button Grid.Column="2" Style="{StaticResource PrimaryButton}" Content="Conferma" Height="48" Click="PairingConfirm_Click"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <!-- Solo per verifiche di compilazione fuori da Windows. -->
+    <TargetFramework Condition="'$(CoreVerify)' != ''">net8.0</TargetFramework>
+    <RootNamespace>SDrawLink</RootNamespace>
+  </PropertyGroup>
+  <!-- Normal build: binding FFmpeg da NuGet (FFmpeg 8.1 = avcodec-62). -->
+  <ItemGroup Condition="'$(LocalFFmpegAutoGen)' == ''">
+    <PackageReference Include="FFmpeg.AutoGen" Version="8.1.0" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(LocalFFmpegAutoGen)' != ''">
+    <ProjectReference Include="$(LocalFFmpegAutoGen)" />
+  </ItemGroup>
+</Project>

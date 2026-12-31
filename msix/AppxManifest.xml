@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pacchetto per il Microsoft Store: contiene le due app, S-DrawLink (PC) e S-DrawLink Surface.
+     build.bat sostituisce Version="0.0.0.0" (la quarta cifra deve essere 0) e ProcessorArchitecture="x64"
+     con l'architettura del pacchetto (x64 o arm64); i due pacchetti vanno insieme in un .msixbundle.
+     Name, Publisher e PublisherDisplayName sono quelli assegnati dal Partner Center: non vanno cambiati. -->
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+         xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+         xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+         xmlns:desktop2="http://schemas.microsoft.com/appx/manifest/desktop/windows10/2"
+         xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+         IgnorableNamespaces="uap desktop desktop2 rescap">
+  <Identity Name="StefanoC.S-DrawLink" Publisher="CN=9FCDB848-54B5-4361-96E1-E1095AA4A7CF" Version="0.0.0.0" ProcessorArchitecture="x64" />
+  <Properties>
+    <DisplayName>S-DrawLink</DisplayName>
+    <PublisherDisplayName>Stefano C.</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+  <Resources>
+    <Resource Language="en-US" />
+    <Resource Language="it-IT" />
+  </Resources>
+  <Applications>
+    <!-- lato PC -->
+    <Application Id="SDrawLink" Executable="S-DrawLink.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="S-DrawLink" Description="Use your Surface as a pen display for this PC"
+                          BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" />
+      <Extensions>
+        <!-- avvio con Windows, in background, spento finché non lo attiva l'utente (Informazioni › Avvio): sostituisce la voce nel registro della versione con installer -->
+        <desktop:Extension Category="windows.startupTask" Executable="S-DrawLink.exe" EntryPoint="Windows.FullTrustApplication">
+          <desktop:StartupTask TaskId="SDrawLinkAvvio" Enabled="false" DisplayName="S-DrawLink" />
+        </desktop:Extension>
+      </Extensions>
+    </Application>
+    <!-- lato Surface -->
+    <Application Id="SDrawLinkSurface" Executable="S-DrawLink-Surface.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="S-DrawLink Surface" Description="Draw on your PC with the Surface pen"
+                          BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" />
+    </Application>
+  </Applications>
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+  <Extensions>
+    <!-- il Surface deve trovare e raggiungere il PC su qualsiasi rete, anche via cavo -->
+    <desktop2:Extension Category="windows.firewallRules">
+      <desktop2:FirewallRules Executable="S-DrawLink.exe">
+        <desktop2:Rule Direction="in" IPProtocol="TCP" Profile="all" LocalPortMin="47800" LocalPortMax="47800" />
+        <desktop2:Rule Direction="in" IPProtocol="UDP" Profile="all" LocalPortMin="47801" LocalPortMax="47802" />
+      </desktop2:FirewallRules>
+    </desktop2:Extension>
+  </Extensions>
+</Package>
