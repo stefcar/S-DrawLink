@@ -16,6 +16,10 @@ S-DrawLink turns a Surface (or another Windows tablet with a pen) into a pen dis
 
 S-DrawLink is an independent project and is not affiliated with Microsoft. Surface and Windows are trademarks of Microsoft.
 
+![The PC monitor on the Surface](docs/screenshots/en/en-1-disegno.png)
+
+![Pairing on the PC](docs/screenshots/en/en-3-pc.png)
+
 ### Download
 
 - Microsoft Store: *S-DrawLink* (contains both apps: **S-DrawLink** for the PC, **S-DrawLink Surface** for the tablet)
