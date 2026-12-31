@@ -20,6 +20,8 @@ public sealed class ServerItem
     public bool IsCable => Server.Link == LinkKind.Cable;
     public bool Recommended { get; init; }
     public bool Busy => Server.Busy;
+    /// <summary>Etichetta a destra: tradotta qui, perché i testi dentro i modelli non passano da Traduttore.</summary>
+    public string Badge => Busy ? Tr("Occupato") : Tr("Consigliato");
 }
 
 public partial class ConnectWindow : Window

@@ -51,7 +51,7 @@
                     <TextBlock Text="{Binding Subtitle}" FontSize="14" Foreground="{StaticResource TextSecondary}" Margin="0,2,0,0"/>
                 </StackPanel>
                 <Border x:Name="badge" Grid.Column="2" Style="{StaticResource Pill}" Background="{StaticResource SuccessSoft}" VerticalAlignment="Center" Visibility="Collapsed">
-                    <TextBlock x:Name="badgeText" Text="Consigliato" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource SuccessText}"/>
+                    <TextBlock x:Name="badgeText" Text="{Binding Badge}" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource SuccessText}"/>
                 </Border>
             </Grid>
             <DataTemplate.Triggers>
@@ -66,7 +66,6 @@
                 <DataTrigger Binding="{Binding Busy}" Value="True">
                     <Setter TargetName="badge" Property="Visibility" Value="Visible"/>
                     <Setter TargetName="badge" Property="Background" Value="{StaticResource WarningSoft}"/>
-                    <Setter TargetName="badgeText" Property="Text" Value="Occupato"/>
                     <Setter TargetName="badgeText" Property="Foreground" Value="{StaticResource WarningText}"/>
                 </DataTrigger>
             </DataTemplate.Triggers>
